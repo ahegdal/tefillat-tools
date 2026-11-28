@@ -4,6 +4,16 @@ Chaque version nomme l'empreinte `sha256` de la norme de translittération
 qu'elle porte. **Une norme modifiée exige une nouvelle version** : sans
 changement de numéro, Claude Code ne livre pas la mise à jour.
 
+## 1.4.0 — 2026-11-28
+
+norme: effc1637d80b3228924acffb21a638ab70f1e40aa5942b99ec0f887328284edc
+
+- `שּׁ` géminé s'écrit `sh` simple, jamais `shsh` : `הַשָּׁמַיִם` → `hashamayim`
+  (§7.1, §12). La norme suit l'usage des lectures ; `צּ` → `tts` ne change pas.
+- Les trois exemples du skill écrivent `hashemesh`, `hashamesh`.
+- Patah furtive : il se lit avant la consonne et s'écrit avant elle — `יְהוֹשֻׁעַ` →
+  `Yehoshoua"`, `מַדּוּעַ` → `madoua"` (§4.1, §7.2), comme `rouaḥ` et `noaḥ`.
+
 ## 1.3.0 — 2026-11-20
 
 norme: 56dcdc12bfa39fbcab715a9e19400cc46411695a58c2e2d32125c5ff9de780d1

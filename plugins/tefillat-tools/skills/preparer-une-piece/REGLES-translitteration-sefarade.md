@@ -93,9 +93,15 @@ Quelle que soit la voyelle, quelle que soit la position.
 ```
 עָשָׂה      → "asa
 שִׁמְעוּ     → Shim"ou
-יְהוֹשֻׁעַ    → Yehoshou"a
+יְהוֹשֻׁעַ    → Yehoshoua"
 עַמָּלֵק     → "Amaléq
 ```
+
+**Patah furtive** (patah sous un `ע`, un `ח` ou un `הּ` final, après une autre
+voyelle) : il se lit **avant** la consonne, et s'écrit donc avant elle —
+`יְהוֹשֻׁעַ`→`Yehoshoua"`, `מַדּוּעַ`→`madoua"`, `רוּחַ`→`rouaḥ`, `נֹחַ`→`noaḥ`
+(et non `Yehoshou"a`, `rouḥa`). *Arbitré le 2026-11-28, d'après l'usage des
+lectures.*
 
 ### 4.2 `א` aleph = `'` — sauf en début de mot
 
@@ -179,12 +185,15 @@ jamais `bbe`).
 נָגִיד      → naggid
 ```
 
-**Deux exceptions de lisibilité :**
+**Les deux digrammes :**
 
 | | → | exemple |
 |---|---|---|
-| `שּׁ` | `shsh` | `הַשָּׁמַיִם` → `hashshamayim` |
+| `שּׁ` | `sh` — **jamais doublé** | `הַשָּׁמַיִם` → `hashamayim` (et non `hashshamayim`) |
 | `צּ` | `tts` | `נִצָּבִים` → `nittsavim` |
+
+*`sh` simple arbitré le 2026-11-28, d'après l'usage des lectures :
+`hashamayim` partout, `hashshamayim` nulle part.*
 
 ### 7.2 Préfixes — soudés, sans trait d'union
 
@@ -207,7 +216,7 @@ séparateur** :
 וְלֵוִי       → veLévi
 לְיִצְחָק     → leYitsḥaq
 וּלְיַעֲקֹב    → oulYa"aqov
-לִיהוֹשֻׁעַ    → liHoshou"a
+לִיהוֹשֻׁעַ    → liHoshoua"
 מִבָּצְרָה    → miBotsra
 ```
 
@@ -315,6 +324,7 @@ sources, sur la foi de l'usage attesté. À reprendre tels quels.
 | préfixes | « préfixes avec trait d'union : `ve-`, `le-`, `be-`… » | **soudés** | 0 occurrence hors §7.3 |
 | article géminé | « `הַדֶּרֶךְ`→`had-derekh` » | **`hadderekh`** | `hattora`, `haggoyim`, `bakkesef`… |
 | trait d'union | usage général comme séparateur de préfixe | **réservé** au Nom divin préfixé | 41/41 occurrences |
+| `שּׁ` géminé | « `שּׁ` → `shsh` » (cette norme jusqu'au 2026-11-20) | **`sh` simple** | `hashamayim` 50+ fois dans les lectures, `hashshamayim` 0 |
 
 ---
 
