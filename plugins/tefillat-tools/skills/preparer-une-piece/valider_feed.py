@@ -11,7 +11,9 @@ Deux niveaux, qui ne se confondent pas :
   REFUS         — ce que la chaîne d'import refuserait. Mêmes règles qu'elle.
   SIGNALEMENTS  — ce qu'un humain doit regarder avant l'import : l'invariant
                   d'alignement, le recollage, le rapport de longueur, l'hébreu
-                  sans voyelles, les invariants absolus de la norme. Un
+                  sans voyelles, les invariants absolus de la norme, et le
+                  découpage que le fichier déclare (`decoupage`) : longueur des
+                  lignes de projection, un segment par mot hébreu. Un
                   signalement n'est pas un verdict : le fichier reste importable.
 
 Sortie 0 = importable, aucun signalement.
@@ -42,6 +44,14 @@ SENS = ('concordant', 'nuance', 'désaccord', 'non contrôlé')
 
 RAPPORT_HAUT = 3.0          # au-delà : les 1,3 % extrêmes du corpus mesuré
 RAPPORT_BAS = 1 / 3.0       # en deçà : les 0,2 % extrêmes
+RAPPORT_HAUT_MOT = 4.0      # segments d'un mot : p99 du corpus mesuré le 2026-12-20
+
+# Le découpage déclaré (§4 du SKILL.md). Absent : signalé (S13), et les
+# contrôles S11 et S12 ne se jouent pas, comme pour un fichier antérieur à la clé.
+DECOUPAGE_LIGNES = ('projection', 'source')
+DECOUPAGE_SEGMENTS = ('mot', 'sens')
+LIGNE_ATOMES_MAX = 5        # 95 % des lignes du corpus en ont 5 ou moins, aucune plus de 7
+LIGNE_TRANSLIT_MAX = 45     # caractères ; p95 du corpus 44, maximum 54
 
 
 def atomes(he):
@@ -97,15 +107,40 @@ def refus_extrait(d, corpus=None):
             elif not all(x is None or isinstance(x, str) for x in s):
                 r.append("ligne %d, segment %d : les deux éléments sont du texte — reçu %r"
                          % (n, k, s))
-    if corpus == 'liturgie' and lignes and not d.get('quarantaine') and not apres:
-        r.append("pièce de liturgie sans rang : ajouter \"apres\": \"<slug de la pièce qui "
-                 "la précède>\" — sans lui la chaîne refuse le lot entier")
     return r
 
 
-def signalements(d):
+def decoupage(d):
+    """(lignes, segments, signalements) : le découpage que le fichier déclare.
+    Une valeur inconnue vaut absence — on ne contrôle pas ce qu'on ne comprend pas."""
+    dec = d.get('decoupage')
+    if dec is None:
+        return None, None, ["« decoupage » absent : le fichier ne dit pas comment ses lignes et "
+                            "ses segments ont été découpés — S11 et S12 ne se contrôlent pas"]
+    if not isinstance(dec, dict):
+        return None, None, ["« decoupage » doit être un objet "
+                            "{\"lignes\": …, \"segments\": …} — reçu %r" % (dec,)]
+    s = []
+    lignes, segments = dec.get('lignes'), dec.get('segments')
+    if lignes not in DECOUPAGE_LIGNES:
+        s.append("« decoupage.lignes » doit valoir projection ou source — reçu %r" % (lignes,))
+        lignes = None
+    if segments not in DECOUPAGE_SEGMENTS:
+        s.append("« decoupage.segments » doit valoir mot ou sens — reçu %r" % (segments,))
+        segments = None
+    return lignes, segments, s
+
+
+def signalements(d, corpus=None):
     """Ce qu'un humain doit regarder. Ne s'applique qu'à un extrait sans refus."""
     s = []
+    if corpus == 'liturgie' and d.get('lignes') and not d.get('quarantaine') \
+            and not d.get('apres'):
+        s.append("pièce de liturgie sans rang (« apres » absent) : elle entrera à la fin de "
+                 "la section « À ranger », à déplacer ensuite dans l'application")
+    dec_lignes, dec_segments, s_dec = decoupage(d)
+    s += s_dec
+    haut = RAPPORT_HAUT_MOT if dec_segments == 'mot' else RAPPORT_HAUT
     for k in ATTENDUES:
         if not _texte(d.get(k)).strip():
             s.append("clé « %s » absente ou vide : la pièce se nomme mal à l'import" % k)
@@ -148,10 +183,14 @@ def signalements(d):
         for k, (a, b) in enumerate(segs, 1):
             if a.strip() and b.strip():
                 q = len(b.strip()) / len(a.strip())
-                if q > RAPPORT_HAUT or q < RAPPORT_BAS:
+                if q > haut or q < RAPPORT_BAS:
                     s.append("ligne %d, segment %d : le français fait %.1f fois la "
                              "translittération — frontière à vérifier (signal, pas verdict)"
                              % (n, k, q))
+
+        # Le découpage déclaré (S11, S12).
+        if l.get('genre') == 'liturgie':
+            s += signalements_decoupage(n, he, segs, tr, dec_lignes, dec_segments)
 
         # La provenance d'un hébreu reconstitué (mode « reconstituer »). L'import ne
         # la lit pas : ses défauts se signalent, ils ne refusent jamais.
@@ -165,6 +204,28 @@ def signalements(d):
         if re.search(r'[‘’ʼʻ“”]', tr):
             s.append("ligne %d : apostrophe ou guillemet typographique — aleph = ' et "
                      "ayin = \" en ASCII (§4)" % n)
+    return s
+
+
+def signalements_decoupage(n, he, segs, tr, dec_lignes, dec_segments):
+    """S11 et S12 de la liste de contrôle : ce que le découpage déclaré promet."""
+    s = []
+    if dec_lignes == 'projection':
+        k = len(atomes(he))
+        if k > LIGNE_ATOMES_MAX:
+            s.append("ligne %d : %d atomes hébreux — une ligne de projection en porte %d au "
+                     "plus : à couper, ou à justifier dans le rapport (§4.1)"
+                     % (n, k, LIGNE_ATOMES_MAX))
+        if len(tr) > LIGNE_TRANSLIT_MAX:
+            s.append("ligne %d : %d caractères de translittération — au-delà de %d, à couper, "
+                     "ou à justifier dans le rapport (§4.1)" % (n, len(tr), LIGNE_TRANSLIT_MAX))
+    if dec_segments == 'mot' and HEBREU.search(he):
+        for k, (a, _) in enumerate(segs, 1):
+            m = mots(a)
+            if len(m) > 1:
+                s.append("ligne %d, segment %d : %d mots regroupés (« %s ») — un segment par "
+                         "mot hébreu ; le regroupement se justifie dans le rapport (§4.2)"
+                         % (n, k, len(m), a.strip()))
     return s
 
 
@@ -217,7 +278,7 @@ def verdict(data, corpus=None):
         r = refus_extrait(d, corpus)
         refus += [pre + x for x in r]
         if not r:
-            sig += [pre + x for x in signalements(d)]
+            sig += [pre + x for x in signalements(d, corpus)]
     rangs = [d.get('apres') for d in lot if isinstance(d, dict) and d.get('apres')]
     if len(rangs) != len(set(rangs)):
         refus.append("deux pièces du lot déclarent le même rang : leur ordre ne se lit pas")

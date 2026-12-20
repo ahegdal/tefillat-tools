@@ -7,7 +7,8 @@ liturgiques hébraïques destinées à la projection en synagogue.
 
 **`preparer-une-piece`** — de l'hébreu vocalisé au fichier d'import :
 translittération séfarade selon des règles jointes, proposition de traduction
-française, découpage de l'alignement hébreu / translittération / français,
+française, découpage de la pièce en lignes courtes pour la projection et de
+chaque ligne mot par mot hébreu (hébreu / translittération / français),
 contrôle, et fichier `.json` prêt à charger. Le skill ne touche jamais au
 texte sacré : il signale, un humain tranche.
 

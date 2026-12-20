@@ -4,6 +4,31 @@ Chaque version nomme l'empreinte `sha256` de la norme de translittération
 qu'elle porte. **Une norme modifiée exige une nouvelle version** : sans
 changement de numéro, Claude Code ne livre pas la mise à jour.
 
+## 1.5.0 — 2026-12-20
+
+norme: effc1637d80b3228924acffb21a638ab70f1e40aa5942b99ec0f887328284edc
+
+- **Le découpage en lignes**, par défaut : une ligne se coupe dès qu'elle
+  dépasse 5 mots hébreux ou 45 caractères de translittération, à la
+  ponctuation puis aux frontières de proposition, jamais dans un état
+  construit ni entre un nom et son adjectif. L'hébreu des lignes recollées
+  rend le texte reçu, ponctuation comprise. Sur demande, les lignes de la
+  source se gardent telles quelles.
+- **Un segment par mot hébreu**, par défaut : le français de chaque segment
+  rend le sens du mot dans la phrase, quitte à se lire étrangement ; un
+  regroupement est une exception justifiée. Le rapport donne en plus une
+  traduction suivie. Sur demande, le découpage par le sens (2 à 4 segments)
+  reste disponible.
+- Le fichier déclare son découpage (`"decoupage"`), et le validateur contrôle
+  ce qu'il déclare : longueur des lignes (S11), un segment par mot (S12),
+  clé présente et valide (S13) ; le rapport de longueur d'un segment d'un mot
+  va jusqu'à 4,0.
+- **Le rang d'une prière** : le skill demande dès le début après quelle pièce
+  elle vient. Sans réponse, `apres` reste absent et le fichier n'est plus
+  refusé : la pièce entrera à la fin d'une section « À ranger », d'où on la
+  déplace. Le refus R10 devient le signalement S14.
+- La norme ne change pas.
+
 ## 1.4.0 — 2026-11-28
 
 norme: effc1637d80b3228924acffb21a638ab70f1e40aa5942b99ec0f887328284edc

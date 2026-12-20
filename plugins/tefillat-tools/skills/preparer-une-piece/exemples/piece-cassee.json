@@ -6,6 +6,10 @@
   "titre_fr": "Une génération s'en va",
   "source": "Qohélet 1:4-5",
   "slug_propose": "dor-holekh",
+  "decoupage": {
+    "lignes": "projection",
+    "segments": "mot"
+  },
   "lignes": [
     {
       "genre": "source",

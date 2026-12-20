@@ -6,6 +6,10 @@
   "titre_fr": "Une génération s'en va",
   "source": "Qohélet 1:4-5",
   "slug_propose": "dor-holekh",
+  "decoupage": {
+    "lignes": "projection",
+    "segments": "mot"
+  },
   "lignes": [
     {
       "genre": "source",
@@ -20,43 +24,104 @@
     },
     {
       "genre": "liturgie",
-      "hebreu": "דּוֹר הֹלֵךְ וְדוֹר בָּא וְהָאָרֶץ לְעוֹלָם עֹמָדֶת",
+      "hebreu": "דּוֹר הֹלֵךְ וְדוֹר בָּא",
       "texte": null,
       "segments": [
         [
-          "Dor holékh",
-          "Une génération s'en va,"
+          "Dor",
+          "Génération"
         ],
         [
-          "vedor ba'",
-          "une génération vient,"
+          "holékh",
+          "s'en va"
         ],
         [
-          "veha'arets le\"olam \"omadet",
-          "et la terre demeure à jamais."
+          "vedor",
+          "et génération"
+        ],
+        [
+          "ba'",
+          "vient"
         ]
       ]
     },
     {
       "genre": "liturgie",
-      "hebreu": "וְזָרַח הַשֶּׁמֶשׁ וּבָא הַשָּׁמֶשׁ וְאֶל־מְקוֹמוֹ שׁוֹאֵף זוֹרֵחַ הוּא שָׁם",
+      "hebreu": "וְהָאָרֶץ לְעוֹלָם עֹמָדֶת",
       "texte": null,
       "segments": [
         [
-          "Vezaraḥ hashemesh",
-          "Le soleil se lève,"
+          "veha'arets",
+          "et la terre"
         ],
         [
-          "ouva' hashamesh",
-          "et le soleil se couche ;"
+          "le\"olam",
+          "pour toujours"
         ],
         [
-          "ve'el meqomo sho'éf",
-          "il aspire vers son lieu,"
+          "\"omadet",
+          "se tient"
+        ]
+      ]
+    },
+    {
+      "genre": "liturgie",
+      "hebreu": "וְזָרַח הַשֶּׁמֶשׁ וּבָא הַשָּׁמֶשׁ",
+      "texte": null,
+      "segments": [
+        [
+          "Vezaraḥ",
+          "Et se lève"
         ],
         [
-          "zoréaḥ hou' sham",
-          "là où il se lève."
+          "hashemesh",
+          "le soleil"
+        ],
+        [
+          "ouva'",
+          "et se couche"
+        ],
+        [
+          "hashamesh",
+          "le soleil"
+        ]
+      ]
+    },
+    {
+      "genre": "liturgie",
+      "hebreu": "וְאֶל־מְקוֹמוֹ שׁוֹאֵף",
+      "texte": null,
+      "segments": [
+        [
+          "ve'el",
+          "et vers"
+        ],
+        [
+          "meqomo",
+          "son lieu"
+        ],
+        [
+          "sho'éf",
+          "[il] aspire"
+        ]
+      ]
+    },
+    {
+      "genre": "liturgie",
+      "hebreu": "זוֹרֵחַ הוּא שָׁם",
+      "texte": null,
+      "segments": [
+        [
+          "zoréaḥ",
+          "se levant"
+        ],
+        [
+          "hou'",
+          "lui"
+        ],
+        [
+          "sham",
+          "là"
         ]
       ]
     }
